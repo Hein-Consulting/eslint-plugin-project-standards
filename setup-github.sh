@@ -250,8 +250,12 @@ EOF
   echo "======================"
   echo ""
   log_info "📦 Repository URL:"
-  gh repo view --web --json url --jq '.url'
+  gh repo view --json url --jq '.url'
   echo ""
+  
+  # Hole Owner dynamisch für die Installation-Anleitung
+  OWNER=$(gh repo view --json owner --jq '.owner.login' 2>/dev/null || echo "mhein1983")
+  
   log_info "🔧 Installation in anderem Projekt:"
   echo "   npm install git+https://github.com/$OWNER/$REPO_NAME.git"
   echo ""
@@ -263,6 +267,10 @@ EOF
     echo "   4. Optional: CI-Workflow hinzufügen (--ci-stub)"
   fi
   echo ""
+  
+  # Browser öffnen (optional)
+  log_info "🌐 Repository im Browser öffnen..."
+  gh repo view --web
 }
 
 main "$@"
