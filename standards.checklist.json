@@ -1,0 +1,384 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Project Standards Checklist",
+  "description": "Automated checklist for Marcus Hein Website - Next.js + Catalyst UI",
+  "version": "1.0.1",
+  "lastUpdated": "2025-12-04",
+  "responsive": {
+    "enabled": true,
+    "rules": {
+      "grid": {
+        "enabled": true,
+        "pattern": "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+        "description": "Mobile-first responsive grids"
+      },
+      "container-padding": {
+        "enabled": true,
+        "pattern": "px-4 sm:px-6 lg:px-8",
+        "description": "Consistent container padding across breakpoints"
+      },
+      "mobile-first": {
+        "enabled": true,
+        "description": "Always design for mobile first, then scale up"
+      },
+      "max-width": {
+        "enabled": true,
+        "pattern": "max-w-7xl mx-auto",
+        "description": "Standard content container width"
+      },
+      "section-spacing": {
+        "enabled": true,
+        "pattern": "py-24",
+        "description": "Consistent vertical spacing for sections"
+      },
+      "no-order-abuse": {
+        "enabled": true,
+        "description": "DOM order must match visual order, no CSS order hacks."
+      },
+      "aspect-ratio": {
+        "enabled": true,
+        "pattern": "aspect-video",
+        "description": "Use Tailwind's aspect-* utilities for consistent media sizing."
+      }
+    }
+  },
+  "motion": {
+    "enabled": true,
+    "rules": {
+      "no-transition-all": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Never use transition-all - causes text jumping and performance issues",
+        "alternative": "transition-[background,box-shadow,filter,transform]"
+      },
+      "prefers-reduced-motion": {
+        "enabled": true,
+        "severity": "error",
+        "pattern": "motion-reduce:transition-none",
+        "description": "Always respect user's motion preferences"
+      },
+      "ease-in-out-only": {
+        "enabled": true,
+        "allowedEasings": ["ease-in-out"],
+        "description": "Only use ease-in-out for consistent animations"
+      },
+      "duration-limits": {
+        "enabled": true,
+        "allowedDurations": ["duration-150", "duration-200"],
+        "description": "Keep animations fast and consistent"
+      },
+      "motion-div-sparingly": {
+        "enabled": true,
+        "description": "Only use motion.div for real UX elements, not decoration"
+      }
+    }
+  },
+  "accessibility": {
+    "enabled": true,
+    "wcagLevel": "AA",
+    "rules": {
+      "skip-link": {
+        "enabled": true,
+        "severity": "error",
+        "pattern": "<a href=\"#main-content\" className=\"sr-only focus:not-sr-only\">",
+        "description": "Every page must have a skip link for keyboard navigation"
+      },
+      "aria-labelledby-on-sections": {
+        "enabled": true,
+        "severity": "error",
+        "pattern": "<section aria-labelledby=\"unique-id\">",
+        "description": "All sections must have aria-labelledby pointing to heading ID"
+      },
+      "form-labels": {
+        "enabled": true,
+        "severity": "error",
+        "pattern": "<Label htmlFor={id}>",
+        "description": "Every input must have an associated label"
+      },
+      "dialog-focus-trap": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Dialogs must trap focus and handle ESC key"
+      },
+      "img-alt-or-role": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Images must have alt text or role=\"presentation\" + alt=\"\""
+      },
+      "heading-hierarchy": {
+        "enabled": true,
+        "severity": "error",
+        "rules": {
+          "h1-only-once": true,
+          "no-skipping-levels": true
+        },
+        "description": "One h1 per page, no hierarchy jumps (h1 → h3)"
+      },
+      "focus-visible": {
+        "enabled": true,
+        "pattern": "focus-visible:outline-2 focus-visible:outline-brand-primary",
+        "description": "All interactive elements must have visible focus states"
+      },
+      "aria-required": {
+        "enabled": true,
+        "description": "Required form fields must have aria-required=\"true\""
+      },
+      "aria-describedby": {
+        "enabled": true,
+        "description": "Form errors must use aria-describedby to link error messages"
+      }
+    }
+  },
+  "seo": {
+    "enabled": true,
+    "rules": {
+      "h1-only-once": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Exactly one h1 per page"
+      },
+      "metadata-title-description": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Every page must export metadata with title and description"
+      },
+      "html-lang-attribute": {
+        "enabled": true,
+        "severity": "error",
+        "value": "de",
+        "description": "Root layout must set lang=\"de\" on html element"
+      },
+      "open-graph-tags": {
+        "enabled": true,
+        "severity": "warning",
+        "required": ["title", "description", "images", "locale"],
+        "description": "Pages should have OpenGraph metadata for social sharing"
+      },
+      "twitter-cards": {
+        "enabled": true,
+        "severity": "warning",
+        "description": "Pages should have Twitter Card metadata"
+      }
+    }
+  },
+  "performance": {
+    "enabled": true,
+    "rules": {
+      "use-next-image": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Always use Next.js <Image> instead of <img>",
+        "exceptions": ["SVG inline elements"]
+      },
+      "hero-priority-image": {
+        "enabled": true,
+        "severity": "error",
+        "pattern": "<Image priority placeholder=\"blur\" />",
+        "description": "Hero/above-fold images must have priority flag"
+      },
+      "lazy-load-non-critical-images": {
+        "enabled": true,
+        "pattern": "<Image loading=\"lazy\" />",
+        "description": "Below-fold images must lazy load"
+      },
+      "svg-inline-or-component": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Never use <img src=\"icon.svg\">, import SVGs as components",
+        "alternative": "import IconName from '@/components/icons/IconName'"
+      },
+      "font-display-swap": {
+        "enabled": true,
+        "severity": "error",
+        "description": "All @font-face declarations must use font-display: swap"
+      },
+      "dynamic-imports": {
+        "enabled": true,
+        "description": "Large components should use dynamic() with ssr: false"
+      }
+    }
+  },
+  "codeQuality": {
+    "enabled": true,
+    "rules": {
+      "no-any": {
+        "enabled": true,
+        "severity": "warning",
+        "description": "Avoid TypeScript 'any' type - use proper interfaces",
+        "exceptions": ["Legacy APIs with comment explaining why"]
+      },
+      "no-console": {
+        "enabled": true,
+        "severity": "error",
+        "description": "No console.log in production code",
+        "exceptions": ["Error logging with proper service"]
+      },
+      "key-on-map": {
+        "enabled": true,
+        "severity": "error",
+        "description": "All .map() iterations must have unique key prop"
+      },
+      "tailwind-class-order": {
+        "enabled": true,
+        "severity": "warning",
+        "description": "Tailwind classes must be alphabetically sorted (enforced by Prettier)",
+        "tool": "prettier-plugin-tailwindcss"
+      },
+      "no-ts-ignore": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Never use @ts-ignore without explanatory comment"
+      },
+      "use-client-explicit": {
+        "enabled": true,
+        "description": "Client components must have 'use client' directive"
+      }
+    }
+  },
+  "brand": {
+    "enabled": true,
+    "rules": {
+      "no-hex-use-design-tokens": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Never use hex colors directly - use design tokens",
+        "forbidden": ["bg-[#502BF5]", "text-[#39A8F5]"],
+        "allowed": ["bg-brand-primary", "bg-brand-secondary"]
+      }
+    },
+    "colors": {
+      "primary": {
+        "hex": "#502BF5",
+        "token": "brand-primary",
+        "description": "Lila - Hauptfarbe"
+      },
+      "secondary": {
+        "hex": "#39A8F5",
+        "token": "brand-secondary",
+        "description": "Hellblau - Akzentfarbe"
+      },
+      "dark": {
+        "hex": "#3D20C0",
+        "token": "brand-dark",
+        "description": "Dunkleres Lila"
+      }
+    },
+    "typography": {
+      "headings": "Neusharp Bold",
+      "body": "Helvetica Neue"
+    },
+    "buttonPattern": {
+      "default": "bg-brand-primary hover:bg-linear-to-r hover:from-brand-primary hover:to-purple-600 hover:scale-105 transition-[background,box-shadow,filter,transform] duration-200"
+    }
+  },
+  "structure": {
+    "enabled": true,
+    "rules": {
+      "semantic-html": {
+        "enabled": true,
+        "severity": "error",
+        "description": "Use semantic HTML elements over divs",
+        "required": ["header", "main", "footer", "nav", "section", "article"]
+      },
+      "main-role-id": {
+        "enabled": true,
+        "severity": "error",
+        "pattern": "<main role=\"main\" id=\"main-content\">",
+        "description": "Main element must have role and id for skip link"
+      },
+      "header-footer-correct": {
+        "enabled": true,
+        "severity": "error",
+        "patterns": {
+          "header": "<header role=\"banner\">",
+          "footer": "<footer role=\"contentinfo\">"
+        },
+        "description": "Header and footer must have proper ARIA roles"
+      },
+      "dom-order-logical": {
+        "enabled": true,
+        "severity": "error",
+        "description": "DOM order must match visual order - no CSS reordering hacks"
+      },
+      "nav-aria-label": {
+        "enabled": true,
+        "pattern": "<nav aria-label=\"Hauptnavigation\">",
+        "description": "Navigation elements must have descriptive aria-label"
+      }
+    }
+  },
+  "catalystUI": {
+    "enabled": true,
+    "description": "Use Catalyst UI components instead of native HTML",
+    "mappings": {
+      "h1-h6": "Heading level={1-6}",
+      "p": "Text",
+      "badge": "Badge color=\"purple|zinc\"",
+      "button": "Button",
+      "input": "Input (with Field wrapper)",
+      "label": "Label"
+    },
+    "rules": {
+      "prefer-catalyst": {
+        "enabled": true,
+        "severity": "warning",
+        "description": "Use Catalyst components when available"
+      }
+    }
+  },
+  "tooling": {
+    "eslint": {
+      "enabled": true,
+      "plugins": ["jsx-a11y", "@typescript-eslint", "prettier"],
+      "scripts": {
+        "lint": "npm run lint",
+        "lintFix": "npm run lint:fix"
+      }
+    },
+    "prettier": {
+      "enabled": true,
+      "plugins": ["prettier-plugin-tailwindcss"],
+      "scripts": {
+        "format": "npm run format",
+        "formatCheck": "npm run format:check"
+      }
+    },
+    "validation": {
+      "preCommit": true,
+      "prePush": true,
+      "ci": true,
+      "description": "Validation enabled across dev lifecycle via Husky and CI."
+    }
+  },
+  "pwa": {
+    "enabled": false,
+    "rules": {
+      "manifest-present": true,
+      "icons-defined": true,
+      "display-standalone": true,
+      "theme-color-set": true
+    }
+  },
+  "documentation": {
+    "masterDocument": "PROJECT_STANDARDS.md",
+    "workflowEnforcement": ".github/copilot-instructions.md",
+    "eslintConfig": ".eslintrc.json",
+    "prettierConfig": ".prettierrc.json",
+    "thisChecklist": "standards.checklist.json"
+  },
+  "meta": {
+    "purpose": "Single source of truth for automated and manual standards validation.",
+    "usage": [
+      "Reference for developers",
+      "Input for custom ESLint rules",
+      "CI/CD validation scripts",
+      "IDE integration (VS Code tasks)",
+      "Pre-commit hook configuration"
+    ],
+    "futureEnhancements": [
+      "VS Code extension for real-time checks",
+      "Advanced pattern detection in CI",
+      "Integration with design system tokens"
+    ]
+  }
+}
