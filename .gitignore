@@ -1,0 +1,13 @@
+# Ignore everything in parent directory
+../*
+
+# But allow plugin files
+!../eslint-plugin-local/
+
+# Ignore node_modules
+node_modules/
+
+# Ignore build artifacts
+dist/
+*.log
+.DS_Store

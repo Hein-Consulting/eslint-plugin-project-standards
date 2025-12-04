@@ -1,0 +1,35 @@
+{
+  "name": "eslint-plugin-local",
+  "version": "1.0.0",
+  "description": "Custom ESLint plugin for project standards validation",
+  "main": "index.js",
+  "author": "Marcus Hein",
+  "license": "MIT",
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "standards",
+    "accessibility",
+    "tailwind",
+    "nextjs",
+    "catalyst-ui"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "eslint": "^9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marcushein/eslint-plugin-project-standards.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marcushein/eslint-plugin-project-standards/issues"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "package.json"
+  ]
+}
