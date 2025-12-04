@@ -14,7 +14,7 @@ const path = require('path');
 // Load standards checklist ONCE
 let standards;
 try {
-  const checklistPath = path.join(__dirname, '../standards.checklist.json');
+  const checklistPath = path.join(__dirname, './standards.checklist.json');
   standards = JSON.parse(fs.readFileSync(checklistPath, 'utf8'));
 } catch (error) {
   console.error('Failed to load standards.checklist.json:', error.message);
